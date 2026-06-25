@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STEM Quest - Quiz Arena</title>
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/quiz.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand">
+      <i class="fas fa-rocket"></i> STEM Quest
+    </a>
+    <button class="menu-toggle" id="menu-toggle">
+      <i class="fas fa-bars"></i>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="courses.html" class="nav-link">STEM Subjects</a></li>
+      <li><a href="quiz.html" class="nav-link active">Challenges</a></li>
+      <li><a href="leaderboard.html" class="nav-link">Leaderboard</a></li>
+      <li><a href="rewards.html" class="nav-link">Rewards</a></li>
+      <li><a href="profile.html" class="nav-link">Profile</a></li>
+    </ul>
+    
+    <div class="nav-stats">
+      <div class="stat-badge badge-xp" title="Your Experience Points (XP)" onclick="location.href='rewards.html'">
+        <i class="fas fa-star"></i>
+        <span id="nav-xp-val">0/100 XP</span>
+      </div>
+      <div class="stat-badge badge-streak" title="Daily Streak" onclick="location.href='profile.html'">
+        <i class="fas fa-fire"></i>
+        <span id="nav-streak-val">1 Day</span>
+      </div>
+      <div class="stat-badge badge-level" title="Your Level" onclick="location.href='profile.html'">
+        <i class="fas fa-arrow-up"></i>
+        <span id="nav-level-val">Lvl 1</span>
+      </div>
+      <button class="theme-toggle" id="theme-toggle" title="Toggle Theme">
+        <i class="fas fa-moon"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Container -->
+  <main class="main-content" id="quiz-arena-root">
+    <div class="quiz-arena-container">
+      
+      <!-- Back Link and Header Info -->
+      <div style="margin-bottom: 2rem;">
+        <a href="courses.html" style="text-decoration: none; color: var(--primary); font-weight: 700; font-size: 0.95rem; display: inline-flex; align-items: center; gap: 0.5rem;">
+          <i class="fas fa-arrow-left"></i> Exit to Learning Path
+        </a>
+        <h2 id="arena-title" style="font-size: 1.8rem; font-weight: 800; margin-top: 1rem; color: var(--text);">Mathematics - Level 1</h2>
+      </div>
+      
+      <!-- Question progress and statistics -->
+      <div class="quiz-progress-section">
+        <span>Question <span id="current-q-index">1</span> of <span id="total-q-count">3</span></span>
+        <span>⏱️ Time Remaining</span>
+      </div>
+      
+      <!-- Interactive Timer Bar -->
+      <div class="quiz-timer-container">
+        <div class="quiz-timer-bar" id="quiz-timer-bar"></div>
+      </div>
+      
+      <!-- Question Card -->
+      <div class="quiz-question-box">
+        <div class="progress-container" style="position: absolute; top: 0; left: 0; border-radius: 0; height: 4px;">
+          <div class="progress-bar" id="quiz-progress-bar-fill" style="width: 0%;"></div>
+        </div>
+        <h2 id="quiz-question">Question loading...</h2>
+      </div>
+      
+      <!-- MCQ Option Buttons -->
+      <div class="quiz-options-list" id="quiz-options-list">
+        <!-- Options dynamically loaded by quiz.js -->
+      </div>
+      
+    </div>
+  </main>
+
+  <!-- Floating AI Tutor Container -->
+  <div class="ai-tutor-container">
+    <div class="ai-tutor-bubble" id="ai-bubble" title="Chat with STEM Dost">
+      <i class="fas fa-comment-dots"></i>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>Made with <i class="fas fa-heart"></i> for Rural Students in India | STEM Quest &copy; 2026</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/app.js"></script>
+  <script src="js/quiz.js"></script>
+</body>
+</html>

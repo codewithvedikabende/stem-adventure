@@ -1,0 +1,138 @@
+/*
+ * STEM Quest - Responsive Overrides
+ */
+
+/* Medium Devices: Tablets (1024px and below) */
+@media (max-width: 1024px) {
+  :root {
+    --nav-height: 70px;
+  }
+
+  .main-content {
+    padding: 1.5rem;
+  }
+
+  .nav-links {
+    gap: 1rem;
+  }
+
+  .nav-link {
+    font-size: 0.9rem;
+    padding: 0.4rem 0.8rem;
+  }
+}
+
+/* Small Devices: Mobile & Tablet portrait (768px and below) */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+    z-index: 1001;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: var(--nav-height);
+    left: -100%;
+    width: 280px;
+    height: calc(100vh - var(--nav-height));
+    background: var(--card-bg);
+    border-right: 1px solid var(--border-color);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 2rem;
+    gap: 1.5rem;
+    transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: var(--shadow-lg);
+    z-index: 1000;
+  }
+
+  .nav-links.active {
+    left: 0;
+  }
+
+  .nav-link {
+    font-size: 1.1rem;
+    width: 100%;
+    padding: 0.8rem 1rem;
+    display: block;
+  }
+
+  .nav-link.active::after {
+    bottom: unset;
+    left: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 18px;
+  }
+
+  .nav-stats {
+    gap: 0.6rem;
+  }
+
+  .stat-badge {
+    padding: 0.3rem 0.6rem;
+    font-size: 0.8rem;
+  }
+
+  .stat-badge span {
+    display: none; /* Hide label, keep count/icon */
+  }
+  
+  .stat-badge::after {
+    content: attr(data-val); /* Insert value dynamically */
+    font-weight: 700;
+  }
+
+  /* Chat window adjustments */
+  .ai-tutor-window {
+    width: calc(100vw - 2rem);
+    height: 450px;
+    bottom: 70px;
+    right: -1rem;
+  }
+
+  /* Grid adjustments */
+  .grid-2, .grid-3, .grid-4 {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Typographic sizing */
+  h1 { font-size: 2.2rem !important; }
+  h2 { font-size: 1.8rem !important; }
+  h3 { font-size: 1.4rem !important; }
+}
+
+/* Extra Small Devices: Low-end Mobile (480px and below) */
+@media (max-width: 480px) {
+  .navbar {
+    padding: 0 1rem;
+  }
+
+  .nav-brand {
+    font-size: 1.2rem;
+  }
+
+  .nav-brand i {
+    font-size: 1.4rem;
+  }
+
+  .main-content {
+    padding: 1rem;
+  }
+
+  .ai-tutor-container {
+    bottom: 1rem;
+    right: 1rem;
+  }
+
+  .ai-tutor-window {
+    width: calc(100vw - 2rem);
+    right: 0;
+  }
+  
+  .btn {
+    width: 100%; /* Full width buttons on tiny screens */
+    padding: 0.8rem 1.2rem;
+  }
+}

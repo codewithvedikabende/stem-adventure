@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STEM Quest - Student Profile</title>
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 2.5rem;
+      margin-bottom: 4rem;
+    }
+
+    .profile-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-group label {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .form-group input, .form-group select {
+      padding: 0.8rem 1rem;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      font-size: 0.95rem;
+      outline: none;
+      background: var(--card-bg);
+      color: var(--text);
+      transition: border-color 0.2s ease;
+    }
+
+    .form-group input:focus, .form-group select:focus {
+      border-color: var(--primary);
+    }
+
+    /* Avatars choosing layout */
+    .avatars-grid-container {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.8rem;
+      margin: 0.5rem 0 1.5rem;
+    }
+
+    .avatar-option-card {
+      border: 2px solid var(--border-color);
+      background: var(--card-bg);
+      border-radius: var(--radius-md);
+      padding: 0.8rem 0.4rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 0.7rem;
+      font-weight: 700;
+      gap: 0.4rem;
+    }
+
+    .avatar-option-card:hover {
+      border-color: var(--primary);
+    }
+
+    .avatar-option-card.active {
+      border-color: var(--primary);
+      background: var(--primary-glow);
+      color: var(--primary);
+    }
+
+    .avatar-option-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: var(--text-muted);
+    }
+
+    .avatar-option-card.active .avatar-option-circle {
+      background: var(--primary);
+      color: white;
+    }
+
+    .big-avatar-circle {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: var(--primary-glow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: var(--primary);
+      margin: 0 auto 1.5rem;
+      border: 3px solid var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Stats Grid right side */
+    .stats-dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-mini-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-mini-icon {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      background: var(--primary-glow);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+    }
+
+    .stat-mini-card h4 {
+      font-size: 1.3rem;
+      font-weight: 800;
+    }
+    
+    .stat-mini-card span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .reset-card {
+      border-color: rgba(239, 68, 68, 0.2);
+      background: linear-gradient(180deg, var(--card-bg) 60%, rgba(239, 68, 68, 0.02) 100%);
+    }
+
+    @media (max-width: 900px) {
+      .profile-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .avatars-grid-container {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand">
+      <i class="fas fa-rocket"></i> STEM Quest
+    </a>
+    <button class="menu-toggle" id="menu-toggle">
+      <i class="fas fa-bars"></i>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="courses.html" class="nav-link">STEM Subjects</a></li>
+      <li><a href="quiz.html" class="nav-link">Challenges</a></li>
+      <li><a href="leaderboard.html" class="nav-link">Leaderboard</a></li>
+      <li><a href="rewards.html" class="nav-link">Rewards</a></li>
+      <li><a href="profile.html" class="nav-link active">Profile</a></li>
+    </ul>
+    
+    <div class="nav-stats">
+      <div class="stat-badge badge-xp" title="Your Experience Points (XP)" onclick="location.href='rewards.html'">
+        <i class="fas fa-star"></i>
+        <span id="nav-xp-val">0/100 XP</span>
+      </div>
+      <div class="stat-badge badge-streak" title="Daily Streak" onclick="location.href='profile.html'">
+        <i class="fas fa-fire"></i>
+        <span id="nav-streak-val">1 Day</span>
+      </div>
+      <div class="stat-badge badge-level" title="Your Level" onclick="location.href='profile.html'">
+        <i class="fas fa-arrow-up"></i>
+        <span id="nav-level-val">Lvl 1</span>
+      </div>
+      <button class="theme-toggle" id="theme-toggle" title="Toggle Theme">
+        <i class="fas fa-moon"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    
+    <div class="profile-grid">
+      
+      <!-- Left Column: Edit Details -->
+      <div class="card">
+        <div class="big-avatar-circle">
+          <i class="fas fa-user-graduate" id="big-avatar-icon"></i>
+        </div>
+        <h2 style="font-size: 1.5rem; text-align: center; font-weight: 800; margin-bottom: 2rem;">Edit Explorer Profile</h2>
+        
+        <form class="profile-form" onsubmit="saveProfile(event)">
+          
+          <div class="form-group">
+            <label>Explorer Name</label>
+            <input type="text" id="prof-name-input" placeholder="e.g. Aarav Sharma" required />
+          </div>
+
+          <div class="form-group">
+            <label>Class Level</label>
+            <select id="prof-class-select">
+              <option value="6">Class 6</option>
+              <option value="7">Class 7</option>
+              <option value="8">Class 8</option>
+              <option value="9">Class 9</option>
+              <option value="10">Class 10</option>
+              <option value="11">Class 11</option>
+              <option value="12">Class 12</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>School Name</label>
+            <input type="text" id="prof-school-input" placeholder="e.g. Gram Panchayat High School" />
+          </div>
+
+          <div class="form-group">
+            <label>Select Avatar Character</label>
+            <div class="avatars-grid-container" id="avatars-grid-container">
+              <!-- Dynamically populated by profile.js -->
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="save-profile-btn" style="width: 100%; margin-top: 1rem;">
+            <i class="fas fa-save"></i> Save Settings
+          </button>
+          
+        </form>
+      </div>
+
+      <!-- Right Column: Stats & Completed Badges -->
+      <div style="display: flex; flex-direction: column; gap: 2rem;">
+        
+        <!-- Stats Dashboard -->
+        <div class="stats-dashboard-grid">
+          <div class="stat-mini-card">
+            <div class="stat-mini-icon"><i class="fas fa-star"></i></div>
+            <div>
+              <span>Total XP</span>
+              <h4 id="stats-xp">0</h4>
+            </div>
+          </div>
+          
+          <div class="stat-mini-card">
+            <div class="stat-mini-icon" style="background: var(--warning-glow); color: var(--warning);"><i class="fas fa-coins"></i></div>
+            <div>
+              <span>Total Coins</span>
+              <h4 id="stats-coins">50</h4>
+            </div>
+          </div>
+          
+          <div class="stat-mini-card">
+            <div class="stat-mini-icon" style="background: var(--secondary-glow); color: var(--secondary);"><i class="fas fa-fire"></i></div>
+            <div>
+              <span>Streak Count</span>
+              <h4 id="stats-streak">1 Day</h4>
+            </div>
+          </div>
+          
+          <div class="stat-mini-card">
+            <div class="stat-mini-icon" style="background: var(--success-glow); color: var(--success);"><i class="fas fa-circle-check"></i></div>
+            <div>
+              <span>Finished Quizzes</span>
+              <h4 id="stats-quizzes-count">0</h4>
+            </div>
+          </div>
+        </div>
+
+        <!-- Level Progress Card -->
+        <div class="card">
+          <h3 id="profile-level-txt" style="font-weight: 800; font-size: 1.3rem; margin-bottom: 0.5rem;">Level 1</h3>
+          <p id="profile-xp-txt" style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.2rem;">0/100 XP to next level</p>
+          <div class="progress-container">
+            <div class="progress-bar" id="profile-xp-progress-bar" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <!-- Completed Subjects List -->
+        <div class="card">
+          <h3 style="font-weight: 800; font-size: 1.3rem; margin-bottom: 1.2rem;"><i class="fas fa-medal" style="color: var(--primary);"></i> Completed Milestones</h3>
+          <div id="completed-quizzes-list">
+            <!-- Rendered by profile.js -->
+          </div>
+        </div>
+
+        <!-- Reset Progress Card -->
+        <div class="card reset-card">
+          <h3 style="font-weight: 800; font-size: 1.3rem; margin-bottom: 0.5rem; color: var(--danger);"><i class="fas fa-triangle-exclamation"></i> Danger Zone</h3>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">Resetting will permanently erase all your XP, levels, and claimed achievements. There is no going back!</p>
+          <button class="btn" style="background: var(--danger); color: white; width: auto;" onclick="triggerResetProgress()">
+            <i class="fas fa-trash-can"></i> Delete All My Data
+          </button>
+        </div>
+
+      </div>
+      
+    </div>
+
+  </main>
+
+  <!-- Floating AI Tutor Container -->
+  <div class="ai-tutor-container">
+    <div class="ai-tutor-bubble" id="ai-bubble" title="Chat with STEM Dost">
+      <i class="fas fa-comment-dots"></i>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>Made with <i class="fas fa-heart"></i> for Rural Students in India | STEM Quest &copy; 2026</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/app.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

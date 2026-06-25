@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STEM Quest - Rewards Center</title>
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .rewards-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    
+    .rewards-header h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+
+    /* Stats Summary Row */
+    .rewards-summary-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .rewards-summary-card {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      padding: 1.8rem;
+    }
+
+    .rew-summary-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+    }
+
+    .rewards-showcase-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 0.6rem;
+    }
+
+    /* Badges Layout */
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+
+    .badge-show-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      position: relative;
+    }
+
+    .badge-icon-box {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      color: white;
+      margin-bottom: 1.2rem;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+    }
+
+    .badge-lock-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: white;
+    }
+
+    .badge-show-card h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+
+    .badge-show-card p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 1.2rem;
+    }
+
+    .badge-card-locked {
+      filter: grayscale(1);
+      opacity: 0.7;
+    }
+
+    .status-badge-unlocked {
+      font-size: 0.75rem;
+      background: var(--success-glow);
+      color: var(--success);
+      font-weight: 700;
+      padding: 0.2rem 0.8rem;
+      border-radius: 50px;
+    }
+
+    .status-badge-locked {
+      font-size: 0.75rem;
+      background: var(--border-color);
+      color: var(--text-muted);
+      font-weight: 700;
+      padding: 0.2rem 0.8rem;
+      border-radius: 50px;
+    }
+
+    .certificates-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 4rem;
+    }
+
+    @media (max-width: 900px) {
+      .badges-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .rewards-summary-row {
+        grid-template-columns: 1fr;
+      }
+      
+      .badges-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand">
+      <i class="fas fa-rocket"></i> STEM Quest
+    </a>
+    <button class="menu-toggle" id="menu-toggle">
+      <i class="fas fa-bars"></i>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="courses.html" class="nav-link">STEM Subjects</a></li>
+      <li><a href="quiz.html" class="nav-link">Challenges</a></li>
+      <li><a href="leaderboard.html" class="nav-link">Leaderboard</a></li>
+      <li><a href="rewards.html" class="nav-link active">Rewards</a></li>
+      <li><a href="profile.html" class="nav-link">Profile</a></li>
+    </ul>
+    
+    <div class="nav-stats">
+      <div class="stat-badge badge-xp" title="Your Experience Points (XP)" onclick="location.href='rewards.html'">
+        <i class="fas fa-star"></i>
+        <span id="nav-xp-val">0/100 XP</span>
+      </div>
+      <div class="stat-badge badge-streak" title="Daily Streak" onclick="location.href='profile.html'">
+        <i class="fas fa-fire"></i>
+        <span id="nav-streak-val">1 Day</span>
+      </div>
+      <div class="stat-badge badge-level" title="Your Level" onclick="location.href='profile.html'">
+        <i class="fas fa-arrow-up"></i>
+        <span id="nav-level-val">Lvl 1</span>
+      </div>
+      <button class="theme-toggle" id="theme-toggle" title="Toggle Theme">
+        <i class="fas fa-moon"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    
+    <!-- Header -->
+    <div class="rewards-header">
+      <h1>Rewards Center</h1>
+      <p>Show off your achievements, view collected medals, and download printable diplomas!</p>
+    </div>
+
+    <!-- Summary Row -->
+    <section class="rewards-summary-row">
+      <div class="card rewards-summary-card">
+        <div class="rew-summary-icon" style="background: var(--primary-glow); color: var(--primary);"><i class="fas fa-star"></i></div>
+        <div>
+          <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase;">Total XP</span>
+          <h2 id="reward-xp-total" style="font-size: 1.8rem; font-weight: 800; color: var(--text);">0</h2>
+        </div>
+      </div>
+      
+      <div class="card rewards-summary-card">
+        <div class="rew-summary-icon" style="background: var(--warning-glow); color: var(--warning);"><i class="fas fa-coins"></i></div>
+        <div>
+          <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase;">Coins Balance</span>
+          <h2 id="reward-coins-total" style="font-size: 1.8rem; font-weight: 800; color: var(--text);">50</h2>
+        </div>
+      </div>
+      
+      <div class="card rewards-summary-card">
+        <div class="rew-summary-icon" style="background: var(--success-glow); color: var(--success);"><i class="fas fa-medal"></i></div>
+        <div>
+          <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase;">Medals Earned</span>
+          <h2 id="reward-badges-total" style="font-size: 1.8rem; font-weight: 800; color: var(--text);">0</h2>
+        </div>
+      </div>
+    </section>
+
+    <!-- Badges Showcase -->
+    <section class="section-container">
+      <h2 class="rewards-showcase-title"><i class="fas fa-ribbon" style="color: var(--primary);"></i> Achievement Medals</h2>
+      <div class="badges-grid" id="badges-grid">
+        <!-- Rendered by rewards.js -->
+      </div>
+    </section>
+
+    <!-- Certificates Showcase -->
+    <section class="section-container">
+      <h2 class="rewards-showcase-title"><i class="fas fa-certificate" style="color: var(--warning);"></i> Unlocked Diplomas</h2>
+      <div class="certificates-container" id="certificates-list">
+        <!-- Rendered by rewards.js -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating AI Tutor Container -->
+  <div class="ai-tutor-container">
+    <div class="ai-tutor-bubble" id="ai-bubble" title="Chat with STEM Dost">
+      <i class="fas fa-comment-dots"></i>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>Made with <i class="fas fa-heart"></i> for Rural Students in India | STEM Quest &copy; 2026</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/app.js"></script>
+  <script src="js/rewards.js"></script>
+</body>
+</html>

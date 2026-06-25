@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STEM Quest - Leaderboard</title>
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .leaderboard-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    
+    .leaderboard-header h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+    
+    .leaderboard-header p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .leaderboard-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    .search-box-wrapper {
+      position: relative;
+      flex: 1;
+      max-width: 320px;
+      min-width: 240px;
+    }
+
+    .search-box-wrapper input {
+      width: 100%;
+      padding: 0.6rem 1rem 0.6rem 2.5rem;
+      border: 1px solid var(--border-color);
+      border-radius: 50px;
+      outline: none;
+      background: var(--card-bg);
+      color: var(--text);
+      font-size: 0.9rem;
+      transition: border-color 0.2s ease;
+    }
+
+    .search-box-wrapper input:focus {
+      border-color: var(--primary);
+    }
+
+    .search-box-wrapper i {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+    }
+
+    /* Podium styling */
+    .podium-container {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 2rem;
+      margin: 4rem auto;
+      max-width: 600px;
+      min-height: 320px;
+    }
+
+    /* Table rankings styling */
+    .rankings-table-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 4rem;
+    }
+
+    .rankings-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .rankings-table th, .rankings-table td {
+      padding: 1.2rem 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .rankings-table th {
+      background: var(--border-color);
+      font-weight: 700;
+      color: var(--text);
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      letter-spacing: 0.5px;
+    }
+
+    .rankings-table tr {
+      border-bottom: 1px solid var(--border-color);
+      transition: background-color 0.2s ease;
+    }
+
+    .rankings-table tr:last-child {
+      border-bottom: none;
+    }
+
+    .rankings-table tr:hover {
+      background: rgba(108, 77, 246, 0.02);
+    }
+
+    .current-user-row {
+      background: var(--primary-glow) !important;
+      border-left: 4px solid var(--primary);
+    }
+
+    .current-user-row td {
+      color: var(--primary);
+    }
+
+    @media (max-width: 640px) {
+      .podium-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 3rem;
+        min-height: auto;
+      }
+      
+      .podium-card {
+        width: 100% !important;
+      }
+      
+      .podium-column {
+        height: auto !important;
+        padding: 1.5rem !important;
+        border-radius: var(--radius-md) !important;
+        border-bottom: 1px solid var(--border-color) !important;
+      }
+      
+      .leaderboard-controls {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      
+      .search-box-wrapper {
+        max-width: 100%;
+      }
+      
+      .rankings-table th:nth-child(3), .rankings-table td:nth-child(3) {
+        display: none; /* Hide school column on small screens */
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand">
+      <i class="fas fa-rocket"></i> STEM Quest
+    </a>
+    <button class="menu-toggle" id="menu-toggle">
+      <i class="fas fa-bars"></i>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="courses.html" class="nav-link">STEM Subjects</a></li>
+      <li><a href="quiz.html" class="nav-link">Challenges</a></li>
+      <li><a href="leaderboard.html" class="nav-link active">Leaderboard</a></li>
+      <li><a href="rewards.html" class="nav-link">Rewards</a></li>
+      <li><a href="profile.html" class="nav-link">Profile</a></li>
+    </ul>
+    
+    <div class="nav-stats">
+      <div class="stat-badge badge-xp" title="Your Experience Points (XP)" onclick="location.href='rewards.html'">
+        <i class="fas fa-star"></i>
+        <span id="nav-xp-val">0/100 XP</span>
+      </div>
+      <div class="stat-badge badge-streak" title="Daily Streak" onclick="location.href='profile.html'">
+        <i class="fas fa-fire"></i>
+        <span id="nav-streak-val">1 Day</span>
+      </div>
+      <div class="stat-badge badge-level" title="Your Level" onclick="location.href='profile.html'">
+        <i class="fas fa-arrow-up"></i>
+        <span id="nav-level-val">Lvl 1</span>
+      </div>
+      <button class="theme-toggle" id="theme-toggle" title="Toggle Theme">
+        <i class="fas fa-moon"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    
+    <!-- Header -->
+    <div class="leaderboard-header">
+      <h1>School Leaderboard</h1>
+      <p>Compete with friends, level up, and bring glory to your school!</p>
+    </div>
+
+    <!-- Controls -->
+    <div class="leaderboard-controls">
+      <div class="filter-tabs">
+        <button class="sub-select-btn active" id="filter-state" style="padding: 0.5rem 1.2rem;">Statewide</button>
+        <button class="sub-select-btn" id="filter-district" style="padding: 0.5rem 1.2rem;">District</button>
+        <button class="sub-select-btn" id="filter-school" style="padding: 0.5rem 1.2rem;">My School</button>
+      </div>
+      
+      <div class="search-box-wrapper">
+        <i class="fas fa-search"></i>
+        <input type="text" id="leaderboard-search" placeholder="Search student or school..." />
+      </div>
+    </div>
+
+    <!-- Top 3 Podium Container -->
+    <div class="podium-container" id="podium-container">
+      <!-- Generated by leaderboard.js -->
+    </div>
+
+    <!-- Tabular Rankings Grid -->
+    <div class="rankings-table-card">
+      <table class="rankings-table">
+        <thead>
+          <tr>
+            <th style="width: 100px;">Rank</th>
+            <th>Explorer Name</th>
+            <th>School</th>
+            <th style="width: 150px; text-align: right; padding-right: 2rem;">XP Points</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboard-tbody">
+          <!-- Populated by leaderboard.js -->
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+
+  <!-- Floating AI Tutor Container -->
+  <div class="ai-tutor-container">
+    <div class="ai-tutor-bubble" id="ai-bubble" title="Chat with STEM Dost">
+      <i class="fas fa-comment-dots"></i>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>Made with <i class="fas fa-heart"></i> for Rural Students in India | STEM Quest &copy; 2026</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/app.js"></script>
+  <script src="js/leaderboard.js"></script>
+</body>
+</html>

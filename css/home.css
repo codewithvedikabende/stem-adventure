@@ -1,0 +1,302 @@
+/*
+ * STEM Quest - Home Page Stylesheet
+ */
+
+/* Grid System */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+/* Hero Section */
+.hero-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+  padding: 4rem 0;
+  min-height: calc(80vh - var(--nav-height));
+}
+
+.hero-content {
+  flex: 1.2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.hero-tag {
+  background: var(--primary-glow);
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.4rem 1.2rem;
+  border-radius: 50px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.hero-title {
+  font-size: 3.2rem;
+  line-height: 1.2;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.hero-title span {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  max-width: 550px;
+}
+
+.hero-ctas {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.hero-illustration {
+  flex: 0.8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.hero-illustration svg {
+  max-width: 100%;
+  height: auto;
+  filter: drop-shadow(0 15px 30px rgba(108, 77, 246, 0.15));
+}
+
+.illust-float {
+  animation: float-illustration 6s ease-in-out infinite;
+}
+
+/* Daily Mission Section */
+.section-title {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.section-title i {
+  color: var(--warning);
+}
+
+.section-container {
+  margin-bottom: 4rem;
+}
+
+.mission-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.mission-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: hsla(var(--warning-hsl), 0.3);
+}
+
+.mission-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.mission-icon-box {
+  width: 50px;
+  height: 50px;
+  border-radius: var(--radius-md);
+  background: var(--warning-glow);
+  color: var(--warning);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+}
+
+.mission-details h4 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.2rem;
+}
+
+.mission-details p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.mission-reward {
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: var(--primary);
+  background: var(--primary-glow);
+  padding: 0.3rem 0.8rem;
+  border-radius: 50px;
+}
+
+/* Subject Grid Cards */
+.subject-card {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  padding: 2.5rem 2rem;
+  border-width: 2px;
+}
+
+.subject-icon-wrapper {
+  width: 70px;
+  height: 70px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  margin-bottom: 0.5rem;
+  transition: transform 0.3s ease;
+}
+
+.subject-card:hover .subject-icon-wrapper {
+  transform: scale(1.15) rotate(5deg);
+}
+
+.subject-math {
+  border-color: hsla(var(--primary-hsl), 0.2);
+  background: linear-gradient(180deg, var(--card-bg) 60%, hsla(var(--primary-hsl), 0.03) 100%);
+}
+.subject-math .subject-icon-wrapper {
+  background: var(--primary-glow);
+  color: var(--primary);
+}
+
+.subject-science {
+  border-color: hsla(var(--secondary-hsl), 0.2);
+  background: linear-gradient(180deg, var(--card-bg) 60%, hsla(var(--secondary-hsl), 0.03) 100%);
+}
+.subject-science .subject-icon-wrapper {
+  background: var(--secondary-glow);
+  color: var(--secondary);
+}
+
+.subject-tech {
+  border-color: hsla(var(--success-hsl), 0.2);
+  background: linear-gradient(180deg, var(--card-bg) 60%, hsla(var(--success-hsl), 0.03) 100%);
+}
+.subject-tech .subject-icon-wrapper {
+  background: var(--success-glow);
+  color: var(--success);
+}
+
+.subject-engineering {
+  border-color: hsla(var(--warning-hsl), 0.2);
+  background: linear-gradient(180deg, var(--card-bg) 60%, hsla(var(--warning-hsl), 0.03) 100%);
+}
+.subject-engineering .subject-icon-wrapper {
+  background: var(--warning-glow);
+  color: var(--warning);
+}
+
+.subject-card h3 {
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.subject-card p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  flex-grow: 1;
+}
+
+.subject-action-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--primary);
+  margin-top: auto;
+}
+
+.subject-card:hover .subject-action-link i {
+  transform: translateX(4px);
+  transition: transform 0.2s ease;
+}
+
+/* Feature Cards (Why STEM Quest) */
+.feature-card {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.feature-icon-circle {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--primary-glow);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.feature-card h4 {
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.feature-card p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* Animations */
+@keyframes float-illustration {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(1deg); }
+}

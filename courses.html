@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STEM Quest - Subject Dashboard</title>
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .subject-header-card {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      border-radius: var(--radius-lg);
+      padding: 3rem 2.5rem;
+      margin-bottom: 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .subject-info-title h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+    
+    .subject-info-title p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    .subject-stats-box {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      min-width: 280px;
+    }
+
+    .sub-stat-row {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .roadmap-section {
+      max-width: 800px;
+      margin: 0 auto 4rem;
+      position: relative;
+    }
+
+    /* Vertical connector line */
+    .roadmap-path {
+      position: absolute;
+      top: 50px;
+      bottom: 50px;
+      left: 50%;
+      width: 6px;
+      background: var(--border-color);
+      transform: translateX(-50%);
+      z-index: 1;
+    }
+    
+    .roadmap-path-progress {
+      position: absolute;
+      top: 50px;
+      left: 50%;
+      width: 6px;
+      background: linear-gradient(to bottom, var(--success), var(--primary));
+      transform: translateX(-50%);
+      z-index: 2;
+      height: 0%;
+      transition: height 1s ease;
+    }
+
+    .roadmap-node-container {
+      display: flex;
+      flex-direction: column;
+      gap: 5rem;
+      position: relative;
+      z-index: 3;
+    }
+
+    .roadmap-node {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      position: relative;
+    }
+    
+    .roadmap-node:nth-child(even) {
+      flex-direction: row-reverse;
+    }
+
+    .roadmap-bubble-wrapper {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+    }
+
+    .roadmap-bubble {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: var(--card-bg);
+      border: 4px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      position: relative;
+      box-shadow: var(--shadow-md);
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    
+    .roadmap-bubble:hover {
+      transform: scale(1.1);
+    }
+
+    .roadmap-bubble.unlocked {
+      background: var(--card-bg);
+      border-color: var(--primary);
+      color: var(--primary);
+      box-shadow: 0 0 20px rgba(108, 77, 246, 0.25);
+    }
+    
+    .roadmap-bubble.unlocked::before {
+      content: '';
+      position: absolute;
+      width: 106px;
+      height: 106px;
+      border-radius: 50%;
+      border: 2px dashed var(--primary);
+      animation: rotate-dashed 12s linear infinite;
+    }
+
+    .roadmap-bubble.completed {
+      background: var(--success);
+      border-color: var(--success);
+      color: white;
+      box-shadow: 0 0 20px rgba(34, 197, 94, 0.25);
+    }
+    
+    .roadmap-bubble.completed::before {
+      display: none;
+    }
+    
+    .roadmap-bubble.locked {
+      background: var(--border-color);
+      cursor: not-allowed;
+    }
+
+    .roadmap-details {
+      flex: 1.2;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      transition: border-color 0.3s ease;
+    }
+    
+    .roadmap-bubble.unlocked + .roadmap-details,
+    .roadmap-node:nth-child(even) .roadmap-bubble.unlocked ~ .roadmap-details {
+      border-color: hsla(var(--primary-hsl), 0.3);
+    }
+
+    .roadmap-details h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 0.3rem;
+    }
+
+    .roadmap-details p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .roadmap-badge-info {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--warning-glow);
+      color: var(--warning);
+      padding: 0.2rem 0.6rem;
+      border-radius: 50px;
+    }
+
+    .subject-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    .sub-select-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      text-align: center;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+
+    .sub-select-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    @keyframes rotate-dashed {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .subject-header-card {
+        flex-direction: column;
+        gap: 2rem;
+        padding: 2rem 1.5rem;
+      }
+      
+      .subject-selector-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .roadmap-path, .roadmap-path-progress {
+        left: 30px;
+        transform: none;
+      }
+      
+      .roadmap-node, .roadmap-node:nth-child(even) {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 1.5rem;
+      }
+      
+      .roadmap-bubble-wrapper {
+        flex: 0;
+        justify-content: flex-start;
+      }
+      
+      .roadmap-bubble {
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+      }
+      
+      .roadmap-bubble.unlocked::before {
+        width: 72px;
+        height: 72px;
+      }
+
+      .roadmap-details {
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand">
+      <i class="fas fa-rocket"></i> STEM Quest
+    </a>
+    <button class="menu-toggle" id="menu-toggle">
+      <i class="fas fa-bars"></i>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="courses.html" class="nav-link active">STEM Subjects</a></li>
+      <li><a href="quiz.html" class="nav-link">Challenges</a></li>
+      <li><a href="leaderboard.html" class="nav-link">Leaderboard</a></li>
+      <li><a href="rewards.html" class="nav-link">Rewards</a></li>
+      <li><a href="profile.html" class="nav-link">Profile</a></li>
+    </ul>
+    
+    <div class="nav-stats">
+      <div class="stat-badge badge-xp" title="Your Experience Points (XP)" onclick="location.href='rewards.html'">
+        <i class="fas fa-star"></i>
+        <span id="nav-xp-val">0/100 XP</span>
+      </div>
+      <div class="stat-badge badge-streak" title="Daily Streak" onclick="location.href='profile.html'">
+        <i class="fas fa-fire"></i>
+        <span id="nav-streak-val">1 Day</span>
+      </div>
+      <div class="stat-badge badge-level" title="Your Level" onclick="location.href='profile.html'">
+        <i class="fas fa-arrow-up"></i>
+        <span id="nav-level-val">Lvl 1</span>
+      </div>
+      <button class="theme-toggle" id="theme-toggle" title="Toggle Theme">
+        <i class="fas fa-moon"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    
+    <!-- Subject Quick Select Bar -->
+    <div class="subject-selector-grid">
+      <div class="sub-select-btn" id="btn-math" onclick="switchSubject('math')">
+        <i class="fas fa-calculator"></i> Mathematics
+      </div>
+      <div class="sub-select-btn" id="btn-science" onclick="switchSubject('science')">
+        <i class="fas fa-flask"></i> Science
+      </div>
+      <div class="sub-select-btn" id="btn-technology" onclick="switchSubject('technology')">
+        <i class="fas fa-laptop-code"></i> Technology
+      </div>
+      <div class="sub-select-btn" id="btn-engineering" onclick="switchSubject('engineering')">
+        <i class="fas fa-cogs"></i> Engineering
+      </div>
+    </div>
+
+    <!-- Subject Header Dashboard -->
+    <div class="subject-header-card" id="subject-header">
+      <div class="subject-info-title">
+        <h1 id="subject-title">Mathematics</h1>
+        <p id="subject-description">Embark on a numerical journey to master calculations, fractions, logic, and algebra!</p>
+      </div>
+      <div class="subject-stats-box">
+        <div class="sub-stat-row">
+          <span>Subject Progress:</span>
+          <span id="subject-percent">0%</span>
+        </div>
+        <div class="progress-container" style="background: rgba(255,255,255,0.25);">
+          <div class="progress-bar" id="subject-progress-bar" style="background: white; width: 0%;"></div>
+        </div>
+        <div class="sub-stat-row" style="font-size: 0.85rem; opacity: 0.8;">
+          <span>Completed Levels:</span>
+          <span id="completed-nodes-txt">0 of 3</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Roadmap Path -->
+    <section class="roadmap-section">
+      <div class="roadmap-path"></div>
+      <div class="roadmap-path-progress" id="roadmap-path-progress"></div>
+      
+      <div class="roadmap-node-container" id="roadmap-container">
+        <!-- Nodes will be injected here by script based on subject and user state -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating AI Tutor Bubble -->
+  <div class="ai-tutor-container">
+    <div class="ai-tutor-bubble" id="ai-bubble" title="Chat with STEM Dost">
+      <i class="fas fa-comment-dots"></i>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>Made with <i class="fas fa-heart"></i> for Rural Students in India | STEM Quest &copy; 2026</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/app.js"></script>
+  <script>
+    // Roadmap Definition Data
+    const ROADMAPS = {
+      math: {
+        title: "Mathematics Arena",
+        desc: "Embark on a numerical journey to master calculations, fractions, logic, and algebra!",
+        nodes: [
+          { id: "math_lvl_1", num: 1, title: "Fun with Numbers", desc: "Learn logic, base digits, and ratios with puzzle grids.", xp: 30, icon: "fa-hashtag" },
+          { id: "math_lvl_2", num: 2, title: "Pizza Fractions", desc: "Master parts of a whole with virtual food sharing models.", xp: 40, icon: "fa-pizza-slice" },
+          { id: "math_lvl_3", num: 3, title: "Alge-Blast Operations", desc: "Decrypt basic algebraic variables and balance simple equations.", xp: 50, icon: "fa-equals" }
+        ]
+      },
+      science: {
+        title: "Science Lab",
+        desc: "Explore gravity, photosynthesis, chemical building blocks, and planetary pathways!",
+        nodes: [
+          { id: "sci_lvl_1", num: 1, title: "Green Energy & Plants", desc: "Uncover photosynthesis and the hidden energy loops inside leaves.", xp: 30, icon: "fa-leaf" },
+          { id: "sci_lvl_2", num: 2, title: "Forces of Motion", desc: "Solve challenges about gravity, friction, and pulling loads.", xp: 40, icon: "fa-meteor" },
+          { id: "sci_lvl_3", num: 3, title: "Atom Chemistry", desc: "Assemble protons, neutrons, and electrons to create basic matter.", xp: 50, icon: "fa-atom" }
+        ]
+      },
+      technology: {
+        title: "Tech Innovation Hub",
+        desc: "Decode basic coding logic, loops, computer hardware, and internet security rules!",
+        nodes: [
+          { id: "tech_lvl_1", num: 1, title: "Inside the Computer", desc: "Map input-output pathways, processors, and binary commands.", xp: 30, icon: "fa-microchip" },
+          { id: "tech_lvl_2", num: 2, title: "The Coding Loop", desc: "Design block loops and sequencing recipes for virtual robots.", xp: 40, icon: "fa-arrows-spin" },
+          { id: "tech_lvl_3", num: 3, title: "Web Explorer", desc: "Uncover how websites, data packs, and networks link globally.", xp: 50, icon: "fa-globe" }
+        ]
+      },
+      engineering: {
+        title: "Engineering Workshop",
+        desc: "Construct simple machines, structural frames, solar setups, and aeronautical designs!",
+        nodes: [
+          { id: "eng_lvl_1", num: 1, title: "Gears and Levers", desc: "Discover mechanical advantage using simple pivots and rotating teeth.", xp: 30, icon: "fa-gear" },
+          { id: "eng_lvl_2", num: 2, title: "Bridge Architect", desc: "Calculate weight-bearing trusses, shapes, and structural layouts.", xp: 40, icon: "fa-archway" },
+          { id: "eng_lvl_3", num: 3, title: "Solar Power Grids", desc: "Design layouts utilizing solar panels, batteries, and current lines.", xp: 50, icon: "fa-solar-panel" }
+        ]
+      }
+    };
+
+    let activeSubject = 'math';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Parse Query String
+      const urlParams = new URLSearchParams(window.location.search);
+      const subParam = urlParams.get('subject');
+      if (subParam && ROADMAPS[subParam]) {
+        activeSubject = subParam;
+      }
+      
+      renderDashboard();
+    });
+
+    function switchSubject(subjectKey) {
+      if (ROADMAPS[subjectKey]) {
+        activeSubject = subjectKey;
+        // Update URL query string without reloading page
+        const newurl = window.location.protocol + "//" + window.location.host + window.location.pathname + '?subject=' + subjectKey;
+        window.history.pushState({path:newurl},'',newurl);
+        renderDashboard();
+      }
+    }
+
+    function renderDashboard() {
+      // Update Button selection states
+      document.querySelectorAll('.sub-select-btn').forEach(btn => btn.classList.remove('active'));
+      const activeBtn = document.getElementById(`btn-${activeSubject}`);
+      if (activeBtn) activeBtn.classList.add('active');
+
+      const data = ROADMAPS[activeSubject];
+      const state = getUserState();
+      
+      // Update Header Text
+      document.getElementById('subject-title').textContent = data.title;
+      document.getElementById('subject-description').textContent = data.desc;
+
+      // Calculate progress percentage
+      const totalNodes = data.nodes.length;
+      let completedCount = 0;
+      data.nodes.forEach(node => {
+        if (state.completedQuizzes.includes(node.id)) {
+          completedCount++;
+        }
+      });
+      
+      const pct = Math.round((completedCount / totalNodes) * 100);
+      document.getElementById('subject-percent').textContent = `${pct}%`;
+      document.getElementById('subject-progress-bar').style.width = `${pct}%`;
+      document.getElementById('completed-nodes-txt').textContent = `${completedCount} of ${totalNodes}`;
+      
+      // Render Roadmap Nodes
+      const container = document.getElementById('roadmap-container');
+      container.innerHTML = '';
+      
+      data.nodes.forEach((node, index) => {
+        const isCompleted = state.completedQuizzes.includes(node.id);
+        
+        // Level unlocks if it's the first node, or the previous node is completed
+        let isUnlocked = index === 0;
+        if (index > 0) {
+          const prevNodeId = data.nodes[index - 1].id;
+          isUnlocked = state.completedQuizzes.includes(prevNodeId);
+        }
+
+        let nodeClass = 'locked';
+        let bubbleContent = '<i class="fas fa-lock"></i>';
+        let actionOnClick = `alert('Complete previous level to unlock this mission!')`;
+
+        if (isCompleted) {
+          nodeClass = 'completed';
+          bubbleContent = '<i class="fas fa-check"></i>';
+          actionOnClick = `location.href='quiz.html?subject=${activeSubject}&level=${node.num}'`;
+        } else if (isUnlocked) {
+          nodeClass = 'unlocked';
+          bubbleContent = `<i class="fas ${node.icon}"></i>`;
+          actionOnClick = `location.href='quiz.html?subject=${activeSubject}&level=${node.num}'`;
+        }
+
+        const nodeHTML = `
+          <div class="roadmap-node">
+            <div class="roadmap-bubble-wrapper">
+              <div class="roadmap-bubble ${nodeClass}" onclick="${actionOnClick}" title="${node.title}">
+                ${bubbleContent}
+              </div>
+            </div>
+            <div class="roadmap-details">
+              <span class="roadmap-badge-info"><i class="fas fa-star"></i> +${node.xp} XP</span>
+              <h3 style="margin-top: 0.5rem; color: var(--text);">${node.num}. ${node.title}</h3>
+              <p>${node.desc}</p>
+              ${isUnlocked && !isCompleted ? `<a href="quiz.html?subject=${activeSubject}&level=${node.num}" class="btn btn-primary" style="padding: 0.4rem 1rem; font-size: 0.8rem;">Start Challenge</a>` : ''}
+              ${isCompleted ? `<span style="font-weight:700; color: var(--success); font-size: 0.85rem;"><i class="fas fa-circle-check"></i> Level Mastered</span>` : ''}
+            </div>
+          </div>
+        `;
+        container.innerHTML += nodeHTML;
+      });
+
+      // Adjust vertical connector progress bar
+      const progressPath = document.getElementById('roadmap-path-progress');
+      if (completedCount === 0) {
+        progressPath.style.height = '0%';
+      } else if (completedCount === totalNodes) {
+        progressPath.style.height = '100%';
+      } else {
+        // Calculate dynamic height based on completed percentage
+        const progressHeight = ((completedCount) / (totalNodes - 1)) * 82;
+        progressPath.style.height = `${progressHeight}%`;
+      }
+    }
+  </script>
+</body>
+</html>
